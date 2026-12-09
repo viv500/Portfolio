@@ -8,7 +8,7 @@ import { OrgLogo } from "@/components/ui/OrgLogo";
 
 // Experience, framed as a pilot's logbook: the navy binding, ruled paper, header and signature are
 // the theme; the entries themselves are plain, readable cards. Each card shows logo + company,
-// the full role, term, base, two key technologies and a status stamp, and opens the existing
+// the full role, term, location, two key technologies and a status stamp, and opens the existing
 // flight-details drawer. Desktop lays the card out in columns; phones stack it.
 
 const CITY: Record<string, string> = { YYZ: "Toronto", YKF: "Waterloo", DTW: "Detroit" };
@@ -25,23 +25,8 @@ const Stamp = ({ next }: { next: boolean }) => (
   </span>
 );
 
-/** Airport code; the city shows in a small tooltip on desktop and in brackets on phones. */
-const Base = ({ gate }: { gate: string }) => {
-  if (gate === "RMT") return <span>Remote</span>;
-  const city = CITY[gate];
-  return (
-    <span className="group/base relative inline-block">
-      <abbr className="cursor-help font-mono no-underline decoration-dotted underline-offset-2 group-hover/base:underline">{gate}</abbr>
-      <span className="md:sr-only"> ({city})</span>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-1.5 hidden -translate-x-1/2 whitespace-nowrap rounded-[3px] bg-[#1c2636] px-2 py-1 font-sign text-[11px] font-semibold text-white opacity-0 shadow-md transition-opacity group-hover/base:opacity-100 md:block"
-      >
-        {city}
-      </span>
-    </span>
-  );
-};
+/** The city the role was in (airport codes stay in the data for the boards and stamps). */
+const Base = ({ gate }: { gate: string }) => <span>{gate === "RMT" ? "Remote" : CITY[gate]}</span>;
 
 
 const Entry = ({ role, f, n }: { role: Role; f: Flight; n: number }) => {
@@ -133,7 +118,7 @@ export const FlightLog = () => {
               </div>
               {/* Column labels (desktop). */}
               <div className={`hidden gap-x-5 border-y-2 border-[#1c2636]/70 px-5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#1c2636] md:grid ${COLS}`}>
-                <span>Aircraft · Term · Base</span>
+                <span>Company · Term · Location</span>
                 <span>Role · Key tech</span>
                 <span>Status</span>
                 <span className="text-right">Details</span>
@@ -150,7 +135,6 @@ export const FlightLog = () => {
             <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
               <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-black/60">Totals carried forward · {entries.length} entries</span>
               <span className="flex items-end gap-3">
-                <span className="text-[11px] leading-tight text-black/60">I certify that the entries in this log are true.</span>
                 <span className="shrink-0 -rotate-2 border-b border-black/40 px-2 font-hand text-[26px] leading-none text-[#1f3f8a]">V. J. Manoj</span>
               </span>
             </div>

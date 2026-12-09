@@ -3,12 +3,12 @@
 import React, { useEffect, useState } from "react";
 
 export const GATES = [
-  { id: "experience", letter: "A", label: "Logbook", hint: "Experience" },
-  { id: "ops", letter: "B", label: "Flight deck", hint: "Impact" },
-  { id: "projects", letter: "C", label: "Connecting flights", hint: "Projects" },
-  { id: "hackathons", letter: "D", label: "Passport Control", hint: "Hackathons" },
-  { id: "about", letter: "E", label: "Passport", hint: "About" },
-  { id: "contact", letter: "F", label: "Baggage claim", hint: "Contact" },
+  { id: "experience", letter: "A", hint: "Experience" },
+  { id: "ops", letter: "B", hint: "Impact" },
+  { id: "projects", letter: "C", hint: "Projects" },
+  { id: "hackathons", letter: "D", hint: "Hackathons" },
+  { id: "about", letter: "E", hint: "About" },
+  { id: "contact", letter: "F", hint: "Contact" },
 ] as const;
 
 /** Sticky black-on-yellow airport sign that doubles as the page navigation. */
@@ -44,7 +44,6 @@ export const Wayfinding = () => {
                   {gate.letter}
                 </span>
                 {gate.hint}
-                <span className={`hidden text-[11px] font-medium lg:inline ${on ? "text-sign/55" : "text-black/50"}`}>{gate.label}</span>
               </a>
             </li>
           );

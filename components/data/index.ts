@@ -66,7 +66,7 @@ export type Role = {
 export const profile = {
   name: "Vivek Jude Manoj",
   photo: "/media/about/portrait-web.jpg",
-  hero: "I build the backend and cloud systems teams rely on.",
+  hero: "I build backend and cloud systems that teams rely on.",
   chips: ["Incoming @ Shopify", "Ex-Arctic Wolf, Rocket", "CS + AI @ UWaterloo"],
   summary: "Hey! I'm Vivek, a software engineer studying CS + AI at the University of Waterloo. I work across backend systems, cloud infrastructure, and AI & developer tooling.",
   about: [

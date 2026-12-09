@@ -185,7 +185,7 @@ const Field = ({ k, v, className = "" }: { k: string; v: React.ReactNode; classN
 const FOCUS: Record<string, string> = { wat2eat: "50% 40%" };
 
 /** Short CLASS labels where the badge is too long for the field. */
-const CLASS: Record<string, string> = { allocator: "3+ teams" };
+const CLASS: Record<string, string> = { allocator: "3+ teams", ecg: "Research", wat2eat: "Team of 4" };
 
 const BoardingPass = ({ pass, index }: { pass: Pass; index: number }) => {
   const code = passCodes[pass.slug] ?? { from: "IDEA", fromCap: "", to: "SHIPPED", toCap: "", seat: `${index + 1}A` };

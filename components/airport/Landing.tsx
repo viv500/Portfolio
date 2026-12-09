@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { PlaneIcon, useClock } from "./CheckIn";
+import { PlaneIcon } from "./CheckIn";
 
 // Everything is in % of the strip (the SVG uses the same 0–100 space with preserveAspectRatio
 // "none"). The glide path is a straight descent, then a short flare: a quadratic curve that is
@@ -36,8 +36,7 @@ export const Landing = () => {
   const ref = useRef<HTMLDivElement>(null);
   const strip = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  const { local } = useClock();
-  const [size, setSize] = useState({ w: 1100, h: 240 });
+  const [size, setSize] = useState({ w: 1100, h: 128 });
   useEffect(() => {
     const el = strip.current;
     if (!el) return;
@@ -87,7 +86,7 @@ export const Landing = () => {
   return (
     <div id="landing" ref={ref} className="device relative overflow-hidden border-y border-black bg-floor">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
-        <div ref={strip} className="relative h-52 md:h-60">
+        <div ref={strip} className="relative h-28 md:h-32">
           {/* Glide path, approach lights and runway. */}
           <svg aria-hidden="true" className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
             <path d={GLIDE_PATH} fill="none" stroke="rgb(var(--sign) / 0.45)" strokeWidth="1" strokeDasharray="4 5" vectorEffect="non-scaling-stroke" />
@@ -104,7 +103,8 @@ export const Landing = () => {
               <span key={i} className="board-blink h-1.5 w-1.5 rounded-full bg-sign shadow-[0_0_8px_rgb(var(--sign))]" style={{ animationDelay: `${i * 0.12}s` }} />
             ))}
           </div>
-          <div aria-hidden="true" className="absolute bottom-[25%] left-[88%] flex gap-1">
+          {/* Just above the runway, clear of the announcement on the shorter strip. */}
+          <div aria-hidden="true" className="absolute bottom-[19%] left-[88%] flex gap-1">
             {["#e5484d", "#e5484d", "#f4f1ea", "#f4f1ea"].map((c, i) => (
               <span key={i} className="h-2 w-2 rounded-full" style={{ background: c, boxShadow: `0 0 8px ${c}` }} />
             ))}
@@ -115,14 +115,11 @@ export const Landing = () => {
           </motion.div>
 
           {/* Announcement. */}
-          <div className="absolute right-0 top-[8%] max-w-[60%] text-right md:top-[12%]">
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-flap/60">Descending · Seatbelt sign on</p>
-            <p className="mt-2 font-sign text-xl font-bold text-flap md:text-3xl">Now arriving YKF</p>
-            <p className="mt-1 font-mono text-xs text-flap/70 md:text-sm">
+          <div className="absolute right-0 top-[4%] max-w-[72%] text-right md:top-[8%] md:max-w-[60%]">
+            <p className="font-mono text-[9px] uppercase tracking-[0.25em] text-flap/60 md:text-[10px]">Descending · Seatbelt sign on</p>
+            <p className="mt-1 font-sign text-lg font-bold leading-snug text-flap md:text-3xl">Now arriving YKF</p>
+            <p className="mt-0.5 font-mono text-[10px] text-flap/70 md:mt-1 md:text-sm">
               Waterloo, home of the University of Waterloo
-            </p>
-            <p className="mt-0.5 font-mono text-xs text-flap/60 md:text-sm">
-              Local time <span className="text-live">{local}</span>
             </p>
           </div>
         </div>

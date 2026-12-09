@@ -2,15 +2,17 @@
 
 import React, { useEffect, useRef, useState } from "react";
 
-// A baggage belt: one decorative row of bags gliding left to right and wrapping round. Positions
-// are set in a requestAnimationFrame loop (transforms only), paused off-screen, on hover or focus,
-// and frozen with reduced motion. The link buttons above are the real way to reach each link.
+// A baggage belt: a row of bags gliding left to right and wrapping round. Positions are set in a
+// requestAnimationFrame loop (transforms only), paused off-screen, on hover or keyboard focus, and
+// frozen with reduced motion. renderBag gets `copy` for the repeats that fill a wide screen, so
+// they can be hidden from screen readers and the tab order.
 
-const H = 150;
-const BELT_Y = 122; // belt centreline
+export const CAROUSEL_H = 166;
+const H = CAROUSEL_H;
+const BELT_Y = 138; // belt centreline
 const SPEED = 38; // px per second
 const BAG_W = 176;
-const BAG_H = 112;
+const BAG_H = 128;
 const GAP = 215; // distance between bag starts
 
 export const Carousel = ({ count, renderBag }: { count: number; renderBag: (i: number, copy: boolean) => React.ReactNode }) => {
@@ -73,18 +75,22 @@ export const Carousel = ({ count, renderBag }: { count: number; renderBag: (i: n
     };
     el.addEventListener("mouseenter", pause);
     el.addEventListener("mouseleave", resume);
+    el.addEventListener("focusin", pause);
+    el.addEventListener("focusout", resume);
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
       el.removeEventListener("mouseenter", pause);
       el.removeEventListener("mouseleave", resume);
+      el.removeEventListener("focusin", pause);
+      el.removeEventListener("focusout", resume);
     };
   }, [span]);
 
   const belt = `M0 ${BELT_Y} L${w} ${BELT_Y}`;
   return (
-    <div ref={wrap} aria-hidden="true" className="relative overflow-hidden" style={{ height: H }}>
-      <svg className="absolute inset-0 h-full w-full" viewBox={`0 0 ${w} ${H}`} preserveAspectRatio="none">
+    <div ref={wrap} className="relative overflow-hidden" style={{ height: H }}>
+      <svg aria-hidden="true" className="absolute inset-0 h-full w-full" viewBox={`0 0 ${w} ${H}`} preserveAspectRatio="none">
         {/* Skirt, then the belt: dark rim, rubber surface, moving slats, a lit edge. */}
         <path d={`M0 ${BELT_Y + 18} L${w} ${BELT_Y + 18}`} stroke="rgb(var(--floor))" strokeWidth="16" />
         <path d={belt} stroke="#0b0b0c" strokeWidth="36" />

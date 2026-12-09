@@ -99,7 +99,7 @@ const NavDisplay = () => {
             return <line key={i} x1={Math.round(x1 * 100) / 100} y1={Math.round(y1 * 100) / 100} x2={Math.round(x2 * 100) / 100} y2={Math.round(y2 * 100) / 100} stroke="rgb(var(--ink) / 0.55)" />;
           })}
           <path d="M20 250 A 150 150 0 0 1 280 250" fill="none" stroke="rgb(var(--ink) / 0.12)" transform="translate(75 62) scale(0.5)" />
-          <text x="10" y="16" fill="rgb(var(--ops))" fontSize="9" fontFamily="var(--font-mono), monospace">GS 480  TAS 492</text>
+          <text x="10" y="14" fill="rgb(var(--ops) / 0.45)" fontSize="7" fontFamily="var(--font-mono), monospace">GS 480  TAS 492</text>
           <text x="290" y="16" fill="rgb(var(--magenta))" fontSize="9" textAnchor="end" fontFamily="var(--font-mono), monospace">YYZ  W27</text>
           <text x="10" y="252" fill="rgb(var(--cyan))" fontSize="8" fontFamily="var(--font-mono), monospace">ROUTE · CAREER</text>
           {/* Flown legs. */}
@@ -168,11 +168,12 @@ const Eicas = () => (
   <div className="display-bezel metal relative flex h-full flex-col rounded-xl p-3">
     <Screws />
     <div className="device glass recessed relative flex flex-1 flex-col rounded-md bg-screen px-4 py-3 text-[14px] leading-snug md:px-5 md:text-[15px]">
-      <div className="mb-1 flex justify-between border-b border-white/10 pb-1.5 font-mono text-[10px]">
-        <span className="text-ink/80">EICAS · ALSO SHIPPED</span>
-        <span className="text-ops">NORMAL</span>
+      <div className="mb-1 flex justify-between border-b border-white/10 pb-1.5 font-mono text-[8px] tracking-[0.12em]">
+        <span className="text-ink/40">EICAS · ALSO SHIPPED</span>
+        <span className="text-ops/45">NORMAL</span>
       </div>
-      <ol className="flex flex-1 flex-col justify-center">
+      {/* The list starts at the top; any spare height sits above the status block. */}
+      <ol className="flex flex-1 flex-col">
         {LOG.map((e) => (
           <li key={e.n + e.text} className="flex items-baseline justify-between gap-4 border-b border-white/[0.06] py-2 last:border-b-0">
             <span className="text-ink/90">
@@ -192,7 +193,7 @@ const Eicas = () => (
       </dl>
     </div>
     <div className="mt-2 px-1">
-      <PanelLabel>Also shipped · Lower EICAS</PanelLabel>
+      <PanelLabel className="!text-[8px] opacity-50">Also shipped · Lower EICAS</PanelLabel>
     </div>
   </div>
 );
