@@ -19,10 +19,10 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.vivekjudemanoj.com"),
   title: "Vivek Manoj - Backend and Infra Engineer",
   description:
-    "Backend and infrastructure engineer. Incoming at Shopify, previously Arctic Wolf and Rocket. Computer Science + AI Specialization at the University of Waterloo.",
+    "Backend and infrastructure engineer. Incoming at Shopify on Checkout Platform, previously Arctic Wolf and Rocket. Computer Science + AI Specialization at the University of Waterloo.",
   openGraph: {
     title: "Vivek Manoj - Backend and Infra Engineer",
-    description: "Backend and infrastructure engineer. Incoming at Shopify, previously Arctic Wolf and Rocket.",
+    description: "Backend and infrastructure engineer. Incoming at Shopify on Checkout Platform, previously Arctic Wolf and Rocket.",
     url: "https://www.vivekjudemanoj.com",
     siteName: "Vivek Manoj",
     type: "website",

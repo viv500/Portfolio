@@ -158,7 +158,7 @@ const LOG = roles.flatMap((role) =>
 /** Where things stand, at the bottom of the EICAS screen. */
 const STATUS: [string, string][] = [
   ["Status", "Open to Summer 2027 SWE internships"],
-  ["Next", "Shopify · Backend & Infra · Winter 2027"],
+  ["Next", "Shopify · Checkout Platform (UCP) · Winter 2027"],
   ["Focus", "Cloud infra, CI/build systems, AI developer tooling"],
 ];
 

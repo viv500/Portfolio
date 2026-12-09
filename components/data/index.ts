@@ -70,7 +70,7 @@ export const profile = {
   chips: ["Incoming @ Shopify", "Ex-Arctic Wolf, Rocket", "CS + AI @ UWaterloo"],
   summary: "Hey! I'm Vivek, a software engineer studying CS + AI at the University of Waterloo. I work across backend systems, CI & build infrastructure, and AI & developer tooling.",
   about: [
-    "I'm studying Computer Science with an AI specialization at the University of Waterloo, graduating in December 2027. In Winter 2027 I'm joining Shopify to work on backend and infrastructure, after internships at Arctic Wolf, Rocket and AssistNow.",
+    "I'm studying Computer Science with an AI specialization at the University of Waterloo, graduating in December 2027. In Winter 2027 I'm joining Shopify's Checkout Platform team to work on UCP, after internships at Arctic Wolf, Rocket and AssistNow.",
     "I started out building web apps at hackathons. Across every internship since, the work I've enjoyed most has had the same goal: making other engineers faster. That's meant CI pipelines, build systems, cloud automation and, more recently, AI tooling that takes repetitive work off people's plates. It's where I want to keep building.",
   ],
   origin: "I grew up in Dubai and moved to Canada for Waterloo.",
@@ -93,12 +93,14 @@ export const roles: Role[] = [
     slug: "shopify",
     logo: "/logos/shopify.png",
     company: "Shopify",
-    title: "Software Engineer Intern (Incoming)",
+    title: "Software Engineer Intern, Checkout Platform (Incoming)",
+    shortTitle: "SWE Intern, Checkout Platform",
     dates: "Winter 2027",
     location: "Toronto, ON",
-    summary: "Joining in January 2027 to work on backend and infrastructure engineering.",
+    summary:
+      "Joining the Checkout Platform team in January 2027, in the UCP Platform area. UCP (Universal Commerce Protocol) is the open standard Shopify co-developed with Google that lets AI agents discover products and check out with merchants.",
     incoming: true,
-    stack: ["Backend", "Infrastructure"],
+    stack: ["Checkout", "UCP", "Backend"],
     stories: [],
   },
   {

@@ -19,7 +19,7 @@ export type Flight = {
 };
 
 export const flights: Record<string, Flight> = {
-  shopify: { time: "JAN '27", via: "INFRA", remarks: "Backend · Infra", flight: "VJ 127", dest: "SHOPIFY", gate: "YYZ", status: "BOARDING" },
+  shopify: { time: "JAN '27", via: "UCP", remarks: "Checkout · UCP", flight: "VJ 127", dest: "SHOPIFY", gate: "YYZ", status: "BOARDING" },
   "arctic-wolf": { time: "JAN '26", via: "GO·AWS", remarks: "Go · AWS", flight: "VJ 126", dest: "ARCTIC WOLF", gate: "YKF", status: "LANDED" },
   rocket: { time: "MAY '25", via: "GO·MCP", remarks: "Go · MCP", flight: "VJ 525", dest: "ROCKET MORTGAGE", gate: "DTW", status: "LANDED" },
   csc: { time: "SEP '24", via: "NEXT·PG", remarks: "Next.js · Postgres", flight: "VJ 924", dest: "UW CS CLUB", gate: "YKF", status: "LANDED" },

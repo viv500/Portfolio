@@ -15,7 +15,7 @@ const [GIVEN, SURNAME] = (() => {
 })();
 
 const mrz = (s: string) => s.toUpperCase().replace(/[^A-Z0-9<]/g, "<").padEnd(44, "<").slice(0, 44);
-const MRZ = [mrz(`P<VJM${SURNAME}<<${GIVEN.replace(/ /g, "<")}`), mrz("INFRA<DEVTOOLS<<SHOPIFY<W27<<UWATERLOO<CS<AI")];
+const MRZ = [mrz(`P<VJM${SURNAME}<<${GIVEN.replace(/ /g, "<")}`), mrz("CHECKOUT<UCP<<SHOPIFY<W27<<UWATERLOO<CS<AI")];
 
 // ── Page parts ───────────────────────────────────────────────────────────
 const PageFrame = ({ n, side, children }: { n: number; side: "left" | "right"; children: React.ReactNode }) => (
@@ -69,7 +69,7 @@ const IdentityPage = () => (
         <IdField en="Place of origin" v="Dubai, UAE" />
         <IdField en="Residence" v="Waterloo, ON" />
         <IdField en="Occupation" v="Software engineer · Infra & dev tooling" />
-        <IdField en="Next stop" v="Shopify · Winter 2027" />
+        <IdField en="Next stop" v="Shopify Checkout · Winter 2027" />
       </div>
     </div>
     <div className="mt-6 overflow-hidden rounded-[2px] bg-white/40 px-2 py-2 font-mono text-[9.5px] leading-[1.5] tracking-[0.12em] text-black/75 sm:text-[11px]">
