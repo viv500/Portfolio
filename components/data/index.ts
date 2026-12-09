@@ -101,7 +101,36 @@ export const roles: Role[] = [
       "Joining the Checkout Platform team in January 2027, in the UCP Platform area. UCP (Universal Commerce Protocol) is the open standard Shopify co-developed with Google that lets AI agents discover products and check out with merchants.",
     incoming: true,
     stack: ["Checkout", "UCP", "Backend"],
-    stories: [],
+    links: [
+      { label: "UCP overview", href: "https://www.shopify.com/ucp", platform: "web" },
+      { label: "UCP developer docs", href: "https://shopify.dev/docs/ucp", platform: "web" },
+    ],
+    stories: [
+      {
+        title: "Joining in January 2027",
+        stat: "Incoming · starts January 2027",
+        body: "I'm set to join Shopify's Checkout Platform team in January 2027, working in the UCP Platform area. I haven't started yet, so this page covers what the team works on rather than anything I've built there. I'll add that once I have.",
+      },
+      {
+        title: "What UCP is",
+        body: "UCP, the Universal Commerce Protocol, is an open standard Shopify co-developed with Google and launched in January 2026, with Etsy, Wayfair, Target and Walmart among its supporters. It gives AI agents one common way to shop with any business that supports it: find products, build a cart and check out.",
+        sections: [
+          {
+            heading: "How it works",
+            bullets: [
+              "Discovery: a business publishes what it supports at a standard address on its own site (/.well-known/ucp), such as checkout, fulfilment, discounts and the payment methods it accepts.",
+              "Capabilities: each business opts into the pieces it wants, and an agent only uses what's on that list.",
+              "Transports: the same checkout can be reached over a REST API or over MCP, the protocol AI assistants use to call tools.",
+              "Payments: the business chooses its payment handlers (Shop Pay, Google Pay and others), keeps its own business logic and stays the merchant of record.",
+            ],
+          },
+          {
+            heading: "Where it came from",
+            body: "Shopify built UCP out of Checkout Kit, its toolkit for embedding Shopify checkout in other apps, and its years of running that embedded checkout at scale. Shopify's own agent checkout tools implement the protocol, and by late 2026 agent checkout was open to all eligible Shopify merchants, including for agents that shop through a browser.",
+          },
+        ],
+      },
+    ],
   },
   {
     slug: "arctic-wolf",
