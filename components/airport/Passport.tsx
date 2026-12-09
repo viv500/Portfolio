@@ -68,7 +68,7 @@ const IdentityPage = () => (
         <IdField en="Given names" v={GIVEN} />
         <IdField en="Place of origin" v="Dubai, UAE" />
         <IdField en="Residence" v="Waterloo, ON" />
-        <IdField en="Occupation" v="Software engineer · Infra & dev tooling" />
+        <IdField en="Occupation" v="Software engineer · Backend & cloud infra" />
         <IdField en="Next stop" v="Shopify Checkout · Winter 2027" />
       </div>
     </div>

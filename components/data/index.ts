@@ -66,12 +66,12 @@ export type Role = {
 export const profile = {
   name: "Vivek Jude Manoj",
   photo: "/media/about/portrait-web.jpg",
-  hero: "I build systems that help teams ship faster.",
+  hero: "I build the backend and cloud systems teams rely on.",
   chips: ["Incoming @ Shopify", "Ex-Arctic Wolf, Rocket", "CS + AI @ UWaterloo"],
-  summary: "Hey! I'm Vivek, a software engineer studying CS + AI at the University of Waterloo. I work across backend systems, CI & build infrastructure, and AI & developer tooling.",
+  summary: "Hey! I'm Vivek, a software engineer studying CS + AI at the University of Waterloo. I work across backend systems, cloud infrastructure, and AI & developer tooling.",
   about: [
     "I'm studying Computer Science with an AI specialization at the University of Waterloo, graduating in December 2027. In Winter 2027 I'm joining Shopify's Checkout Platform team to work on UCP, after internships at Arctic Wolf, Rocket and AssistNow.",
-    "I started out building web apps at hackathons. Across every internship since, the work I've enjoyed most has had the same goal: making other engineers faster. That's meant CI pipelines, build systems, cloud automation and, more recently, AI tooling that takes repetitive work off people's plates. It's where I want to keep building.",
+    "I started out building web apps at hackathons. Since then, the work I've enjoyed most has been the systems other people depend on: backend services and APIs, cloud infrastructure, and the CI/build pipelines and AI tooling that keep engineers moving. Whether it's a faster API for users or a faster build for engineers, that's where I want to keep building.",
   ],
   origin: "I grew up in Dubai and moved to Canada for Waterloo.",
   interests: ["Foodie", "Guitar", "Catan", "Photography", "Cooking", "Football", "Cats", "Concerts", "Baking", "Lifting", "Finance", "Poker", "Aviation", "Travelling", "Badminton"],

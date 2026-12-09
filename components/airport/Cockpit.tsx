@@ -159,7 +159,7 @@ const LOG = roles.flatMap((role) =>
 const STATUS: [string, string][] = [
   ["Status", "Open to Summer 2027 SWE internships"],
   ["Next", "Shopify · Checkout Platform (UCP) · Winter 2027"],
-  ["Focus", "Cloud infra, CI/build systems, AI developer tooling"],
+  ["Focus", "Backend, distributed systems, cloud infrastructure"],
 ];
 
 // Stretches to the height of the career-route panel beside it (desktop); the status block sits at

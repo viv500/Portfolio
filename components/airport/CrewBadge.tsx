@@ -35,7 +35,7 @@ export const CrewBadge = ({ className = "" }: { className?: string }) => (
           <Image src="/media/crew/vivek-headshot.jpg" alt="Vivek Jude Manoj" fill sizes="(min-width: 768px) 150px, 120px" className="object-cover" />
         </div>
         <div className="mt-2 text-center font-sign text-[12px] font-extrabold uppercase leading-tight tracking-wide md:text-[13.5px]">Vivek Jude Manoj</div>
-        <div className="mt-0.5 whitespace-nowrap text-center font-mono text-[6.5px] font-semibold uppercase tracking-[0.02em] text-black/65 md:text-[8px]">Captain · Infra &amp; Dev Tooling</div>
+        <div className="mt-0.5 whitespace-nowrap text-center font-mono text-[6.5px] font-semibold uppercase tracking-[0.02em] text-black/65 md:text-[8px]">Captain · Backend &amp; Cloud Infra</div>
         <div className="mt-2 flex items-end justify-between gap-2 border-t border-dashed border-black/20 pt-1.5">
           <div aria-hidden="true" className="flex h-5 items-stretch gap-[1px] md:h-6">
             {BARS.map((w, i) => (
