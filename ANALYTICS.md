@@ -36,6 +36,7 @@ Older data stays under the old names in PostHog.
 | `passport_page_turned` | The About passport was opened, closed or paged by the visitor (not the automatic opening). | `page`, `page_name` (Identity, Interests, Moments, Cover), `direction` (`open` / `forward` / `back` / `close`) |
 | `media_played` | A project video was played or unmuted. | `project` (the open panel), `video`, `action` (`play` / `unmute`) |
 | `tracked_link_opened` | The visitor arrived through a tagged link (see below). | `via` (which link), `referrer` (if the browser passes one) |
+| `visit_summary` | The visitor left: closed the tab, navigated away, hid the page on a phone, or left the tab hidden for 30 s on a computer. Sent again only if they come back and do something new (that one starts "Came back · "). | `summary` (e.g. "Left after 3m 58s: read Experience, Impact · opened Arctic Wolf · clicked GitHub · scrolled 100%"), `duration_s` (time the page was visible), `sections`, `panels`, `links`, `resume` (`opened` / `downloaded`), `max_scroll`, `repeat`, `recording_url` |
 
 PostHog's own events are on as well:
 - `$pageview` and `$pageleave`, including one per panel, since panels are `#routes`;
@@ -65,7 +66,27 @@ To add another tagged path, copy `app/portfolio/page.tsx` to `app/<path>/page.ts
 1. **Cohort:** tagged visitors (and only they) get a person profile with `first_via`, `via`, `first_via_visit` and `last_via_visit`. In People → Cohorts → New, use "Person property `first_via` equals `portfolio`" and name it after where the link is used. Each visitor is listed under People. Use the cohort in any insight, or filter on the event property `via` (`is set` / `is not set`) to include or exclude them.
    Or, without waiting for `via` to appear in PostHog's lists: filter on Pathname (or Current URL) contains `/portfolio`.
 2. **Saved activity view:** Activity → filter on `via` is set → add the `summary` column → save it. That gives you a timeline of what they did. Their session replays are under Replay with the same filter.
-3. **Notification (optional):** Data pipelines → Destinations → Slack, Discord or email, triggered on `tracked_link_opened`. You get pinged each time the link is opened.
+3. **Notifications (optional):** two Discord messages per visit, one on arrival and one on leaving. See [Discord notifications](#discord-notifications).
+
+## Discord notifications
+
+Two destinations per tagged link, in Data pipelines → Destinations → New → Discord. Both use the same webhook. Put the link's label in the message text here in PostHog, not in the repo.
+
+**Arrival:** filter on event `tracked_link_opened` and property `via` equals the link's name. Message:
+
+```
+🔥 <LABEL> VISIT: {event.properties.$geoip_city_name}, {event.properties.$geoip_subdivision_1_code} · via {event.properties.$referring_domain} · {event.properties.$pathname}
+```
+
+**Leaving:** filter on event `visit_summary` and property `via` equals the link's name. Message:
+
+```
+🛫 {event.properties.summary} · [▶ recording]({event.properties.recording_url})
+```
+
+For a leaving message about every visitor, not just tagged ones, add the leaving destination again without the `via` filter. Any older destination that sends every event should be switched off or narrowed to one of these.
+
+The referrer is whatever the visitor's browser passes on. Pages that hide it show `$direct`. City and region come from PostHog's GeoIP lookup of the visitor's IP, so a VPN or office network shows that network's location.
 
 ## Paste into PostHog
 
@@ -86,6 +107,7 @@ To add these descriptions, go to Data management → Events, open an event and c
 - `palette_changed`: Golden hour / day switch used; to = new palette.
 - `passport_page_turned`: About passport opened, closed or paged by the visitor.
 - `media_played`: Project video played or unmuted.
+- `visit_summary`: The whole visit in one line, sent on leaving. summary = what they did; recording_url = their replay.
 
 **Properties**
 
@@ -103,6 +125,9 @@ To add these descriptions, go to Data management → Events, open an event and c
 - `entry_section`: Where the visit landed.
 - `takeoff_seen`: The intro has finished or been skipped this visit.
 - `via`: Arrived through a tagged link (used in one place only); the value names the link.
+- `duration_s`: (visit_summary) Seconds the page was visible during the visit.
+- `max_scroll`: (visit_summary) Deepest scroll mark reached: 0, 25, 50, 75 or 100.
+- `recording_url`: (visit_summary) Link to this visit's session replay.
 
 Event description for `tracked_link_opened`: Arrived through a tagged link used in one place only; via names which link.
 

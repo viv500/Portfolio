@@ -1,7 +1,7 @@
 import type { PostHog as PostHogFull } from "posthog-js";
 
-/** The two calls this file makes. */
-type PostHog = Pick<PostHogFull, "capture" | "register">;
+/** The calls this file makes. */
+type PostHog = Pick<PostHogFull, "capture" | "register" | "get_session_replay_url">;
 import { hackathons, projects, roles } from "@/components/data";
 
 // Every custom PostHog event the site sends, in one place. Names are snake_case object_action.
@@ -23,6 +23,7 @@ export const EVENTS = {
   passport_page_turned: "The visitor opened, closed or paged through the About passport.",
   media_played: "A project video was played or unmuted.",
   tracked_link_opened: "The visitor arrived through a tagged link (e.g. /portfolio) that's used in one place only; via names it.",
+  visit_summary: "The whole visit in one line, sent when the visitor leaves: time on the page, sections read, panels opened, links clicked, scroll depth.",
 } as const;
 
 export type EventName = keyof typeof EVENTS;
@@ -50,10 +51,74 @@ export const disableTracking = () => {
   queue.length = 0;
 };
 
+// ── Visit summary ───────────────────────────────────────────────────────
+// What this visit has done so far, built up from the events above, so one `visit_summary` event
+// can describe the whole visit when the visitor leaves (one notification instead of one per event).
+const visit = { sections: [] as string[], panels: [] as string[], links: [] as string[], resume: null as "opened" | "downloaded" | null, scroll: 0, changes: 0 };
+const addOnce = (list: string[], v: unknown) => {
+  if (typeof v !== "string" || !v || list.includes(v)) return;
+  list.push(v);
+  visit.changes++;
+};
+const note = (event: EventName, props: Props) => {
+  if (event === "section_viewed" && props.section !== "Check-in") addOnce(visit.sections, props.section);
+  // Experience panels by company; the résumé is covered by resume_opened.
+  else if (event === "panel_opened" && props.kind !== "resume") addOnce(visit.panels, props.kind === "experience" ? String(props.title).split(" · ")[0] : props.title);
+  else if (event === "link_clicked") addOnce(visit.links, props.destination);
+  else if (event === "resume_opened" && visit.resume !== "downloaded") {
+    visit.resume = props.action === "download" ? "downloaded" : "opened";
+    visit.changes++;
+  } else if (event === "scroll_depth_reached" && Number(props.percent) > visit.scroll) {
+    visit.scroll = Number(props.percent);
+    visit.changes++;
+  }
+};
+
+const duration = (s: number) => (s < 60 ? `${Math.round(s)}s` : `${Math.floor(s / 60)}m ${String(Math.round(s % 60)).padStart(2, "0")}s`);
+
+/** "Left after 3m 58s: read Experience, Impact · opened Arctic Wolf · clicked GitHub · scrolled 100%" */
+export const visitSummary = (seconds: number) => {
+  const parts: string[] = [];
+  if (visit.sections.length) parts.push(`read ${visit.sections.join(", ")}`);
+  if (visit.panels.length) parts.push(`opened ${visit.panels.join(", ")}`);
+  if (visit.resume) parts.push(`${visit.resume} the résumé`);
+  if (visit.links.length) parts.push(`clicked ${visit.links.join(", ")}`);
+  if (visit.scroll) parts.push(`scrolled ${visit.scroll}%`);
+  return `Left after ${duration(seconds)}: ${parts.length ? parts.join(" · ") : "stayed at the top of the page"}`;
+};
+
+let sentAtChange = -1;
+let summariesSent = 0;
+/**
+ * Sends `visit_summary` (seconds = time the page was visible). Sent straight away by beacon, so
+ * it survives the tab closing. Sent again only if the visitor came back and did something new;
+ * that one starts "Came back · ".
+ */
+export const sendVisitSummary = (seconds: number) => {
+  if (typeof window === "undefined" || off || !ph || visit.changes === sentAtChange) return;
+  sentAtChange = visit.changes;
+  const repeat = summariesSent++ > 0;
+  const summary = `${repeat ? "Came back · " : ""}${visitSummary(seconds)}`;
+  const props = {
+    summary,
+    duration_s: Math.round(seconds),
+    sections: visit.sections.join(", ") || null,
+    panels: visit.panels.join(", ") || null,
+    links: visit.links.join(", ") || null,
+    resume: visit.resume,
+    max_scroll: visit.scroll,
+    repeat,
+    recording_url: ph.get_session_replay_url() || null,
+  };
+  ph.capture("visit_summary", props, { send_instantly: true, transport: "sendBeacon" });
+  if (process.env.NODE_ENV !== "production") ((window as unknown as { __events?: unknown[] }).__events ??= []).push({ event: "visit_summary", ...props });
+};
+
 /** Sends a named event with a readable summary. No-op when tracking is off (?notrack). */
 export const track = (event: EventName, summary: string, props: Props = {}) => {
   if (typeof window === "undefined" || off) return;
   const at = new Date();
+  note(event, props);
   run((p) => p.capture(event, { summary, ...props }, { timestamp: at }));
   // Dev-only test hook: a record of what was sent.
   if (process.env.NODE_ENV !== "production") ((window as unknown as { __events?: unknown[] }).__events ??= []).push({ event, summary, ...props });

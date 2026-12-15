@@ -1,6 +1,6 @@
 "use client";
 import { useEffect } from "react";
-import { SECTION_NAMES, attachPostHog, destinationOf, deviceClass, disableTracking, panelOf, sectionOf, setContext, track } from "@/lib/analytics";
+import { SECTION_NAMES, attachPostHog, destinationOf, deviceClass, disableTracking, panelOf, sectionOf, sendVisitSummary, setContext, track } from "@/lib/analytics";
 
 // Project API key from PostHog (Settings → Project). It's a public, write-only key, safe in client code.
 const POSTHOG_KEY = "phc_A7JaAEPSy7Pi7bcPeF4Qa2cbMHpEr9zXMXzypv4yUpsK";
@@ -11,6 +11,9 @@ const POSTHOG_HOST = "https://us.i.posthog.com";
 const OPT_OUT_KEY = "ph-notrack";
 // Session recording starts this long after the take-off ends (once the page has appeared), when idle.
 const RECORD_AFTER_MS = 1500;
+// On a computer, a tab hidden this long counts as a visit ended (clicking out to GitHub and coming
+// straight back doesn't). Closing the tab ends it at once; on touch devices, so does hiding it.
+const LEAVE_AFTER_HIDDEN_MS = 30_000;
 
 // The custom events are listed and described in lib/analytics.ts and ANALYTICS.md.
 
@@ -209,6 +212,33 @@ export const PostHogAnalytics = () => {
     };
     window.addEventListener("scroll", onScroll, { passive: true });
 
+    // ── Visit summary on leaving ───────────────────────────────────────
+    // Time counts only while the page is visible.
+    let visibleMs = 0;
+    let visibleSince: number | null = document.visibilityState === "visible" ? performance.now() : null;
+    let leaveTimer = 0;
+    const pauseClock = () => {
+      if (visibleSince !== null) visibleMs += performance.now() - visibleSince;
+      visibleSince = null;
+    };
+    const leave = () => sendVisitSummary(visibleMs / 1000);
+    const touch = window.matchMedia("(pointer: coarse)").matches;
+    const onVisibility = () => {
+      window.clearTimeout(leaveTimer);
+      if (document.visibilityState === "hidden") {
+        pauseClock();
+        if (touch) leave();
+        else leaveTimer = window.setTimeout(leave, LEAVE_AFTER_HIDDEN_MS);
+      } else visibleSince = performance.now();
+    };
+    const onPageHide = () => {
+      window.clearTimeout(leaveTimer);
+      pauseClock();
+      leave();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pagehide", onPageHide);
+
     return () => {
       alive = false;
       window.clearTimeout(recordTimer);
@@ -219,6 +249,9 @@ export const PostHogAnalytics = () => {
       window.removeEventListener("popstate", onChange);
       window.removeEventListener("portfolio:route-cleared", onChange);
       window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("pagehide", onPageHide);
+      window.clearTimeout(leaveTimer);
       window.clearTimeout(observeTimer);
       timers.forEach((t) => window.clearTimeout(t));
       io.disconnect();
